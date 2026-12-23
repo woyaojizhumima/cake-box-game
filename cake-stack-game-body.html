@@ -1,0 +1,81 @@
+<canvas id="scene" role="img" data-label="scene"></canvas>
+<header><h1 data-t="title">Cake Box</h1><button id="level"></button><span id="attempt"></span><div class="gap"></div><button id="rankPlay" hidden><svg class="cup" aria-hidden="true" viewBox="0 0 48 48"><g stroke="#9e5123" stroke-linejoin="round" stroke-width="2.3"><path fill="#ffb928" fill-rule="evenodd" d="M5 8H43Q46 26 28 26H20Q2 26 5 8M9 12Q9 22 20 22H28Q39 22 39 12Z"/><path fill="#ffbd23" d="M21 28H27V34L34 38H14L21 34Z"/><rect x="12" y="37" width="24" height="6" rx="2.6" fill="#ff9276"/><path fill="#ffdb52" d="M11 6H37Q37 30 24 30Q11 30 11 6Z"/><path stroke="#fffcdb" stroke-linecap="round" stroke-width="3.5" d="M16 11L17 18"/><path fill="#ff8a47" stroke="none" d="m25 10 2 4 5 .8-3.5 3.5.6 5L25 21l-4.1 2.3.6-5-3.5-3.5 5-.8Z"/></g></svg></button>
+<button class="icon" id="undo" data-label="undo"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 11h-3"/></svg></button>
+<button class="icon" id="redo" data-label="restart"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button>
+<button class="icon" id="sound"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path class="on" d="M16.5 9q2 3 0 6M19 7q3.5 5 0 10"/><path class="off" d="m17 10 4 4m0-4-4 4"/></svg></button>
+<button class="icon" id="pause" data-label="pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></header>
+<footer><p id="say" role="status"></p><div id="fill"><span id="count"></span><i><b id="bar"></b></i></div>
+<button id="hint" data-t="hint">Hint</button>
+<button id="cut" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 12 14 5l3 4-7 5H3zM16 8l5-3"/></svg><span id="cuts"></span></button><button id="feed" data-t="feed" hidden></button></footer>
+<div id="title">
+  <button id="rankHome" hidden><svg class="cup" aria-hidden="true" viewBox="0 0 48 48"><g stroke="#9e5123" stroke-linejoin="round" stroke-width="2.3"><path fill="#ffb928" fill-rule="evenodd" d="M5 8H43Q46 26 28 26H20Q2 26 5 8M9 12Q9 22 20 22H28Q39 22 39 12Z"/><path fill="#ffbd23" d="M21 28H27V34L34 38H14L21 34Z"/><rect x="12" y="37" width="24" height="6" rx="2.6" fill="#ff9276"/><path fill="#ffdb52" d="M11 6H37Q37 30 24 30Q11 30 11 6Z"/><path stroke="#fffcdb" stroke-linecap="round" stroke-width="3.5" d="M16 11L17 18"/><path fill="#ff8a47" stroke="none" d="m25 10 2 4 5 .8-3.5 3.5.6 5L25 21l-4.1 2.3.6-5-3.5-3.5 5-.8Z"/></g></svg><span></span></button>
+  <label class="langs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><select class="lang" data-label="pickLang"></select></label>
+  <div id="brand"><h2 data-label="title"></h2><p data-t="tagline"></p></div>
+  <div class="play">
+    <div id="modes" role="group" data-label="pickMode">
+      <button id="start"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="23" rx="5"/><path d="M4 13h24M10 3v6M22 3v6"/><path fill="currentColor" stroke="none" d="M16 26s-8-5-5-8c2-2 4-1 5 .4 1-1.4 3-2.4 5-.4 3 3-5 8-5 8"/></svg><span><strong data-t="daily"></strong><small id="dailyNote"></small></span></button>
+      <button id="unlimited"><svg viewBox="0 0 32 32"><path d="M16 16C11 7 2 6 2 16s9 9 14 0 14-10 14 0-9 9-14 0Z"/></svg><span><strong data-t="unlimited"></strong><small id="unlimitedNote"></small></span></button>
+    </div>
+    <p id="rules" data-t="rules"></p>
+  </div>
+</div>
+<dialog id="ranking" aria-labelledby="rankHeading">
+  <div id="rankHead">
+    <button id="closeBoard" autofocus><svg viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></svg></button>
+    <div class="prize"><svg class="cup" aria-hidden="true" viewBox="0 0 48 48"><g stroke="#9e5123" stroke-linejoin="round" stroke-width="2.3"><path fill="#ffb928" fill-rule="evenodd" d="M5 8H43Q46 26 28 26H20Q2 26 5 8M9 12Q9 22 20 22H28Q39 22 39 12Z"/><path fill="#ffbd23" d="M21 28H27V34L34 38H14L21 34Z"/><rect x="12" y="37" width="24" height="6" rx="2.6" fill="#ff9276"/><path fill="#ffdb52" d="M11 6H37Q37 30 24 30Q11 30 11 6Z"/><path stroke="#fffcdb" stroke-linecap="round" stroke-width="3.5" d="M16 11L17 18"/><path fill="#ff8a47" stroke="none" d="m25 10 2 4 5 .8-3.5 3.5.6 5L25 21l-4.1 2.3.6-5-3.5-3.5 5-.8Z"/></g></svg></div>
+    <h2 id="rankHeading"></h2><p id="rankRule"></p>
+  </div>
+  <section id="mine" aria-live="polite">
+    <div class="myStats"><b id="myHeight"></b><strong id="myRank"></strong></div>
+    <p id="rankGoal"></p>
+  </section>
+  <div id="tableHead"><span id="rankTotal"></span><button id="refreshBoard"></button></div>
+  <ol id="leaders"></ol>
+  <p id="boardMessage" role="status"></p>
+  <button class="go" id="joinBoard" hidden></button>
+  <button class="go" id="firstTier" hidden></button>
+  <p id="optNote"></p>
+  <button class="plain" id="leaveBoard" hidden></button>
+</dialog>
+
+<dialog id="menu">
+  <h2 data-t="paused"></h2><p id="stat"></p>
+  <p data-t="rules"></p><p data-t="restartNote" class="fine"></p>
+  <button id="resume" class="go" data-t="resume"></button>
+  <button id="viewTower" data-t="viewTower" hidden></button>
+  <button id="switch"></button>
+  <button class="plain" id="home" data-t="backHome"></button><br><label class="langs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg><select class="lang" data-label="pickLang"></select></label>
+</dialog>
+<dialog id="clear" aria-labelledby="done">
+  <div id="eyebrow"></div><h2 id="done"></h2>
+  <div id="stars"></div><p id="score"></p>
+  <p id="detail"></p><button id="rankResult" hidden><svg class="cup" aria-hidden="true" viewBox="0 0 48 48"><g stroke="#9e5123" stroke-linejoin="round" stroke-width="2.3"><path fill="#ffb928" fill-rule="evenodd" d="M5 8H43Q46 26 28 26H20Q2 26 5 8M9 12Q9 22 20 22H28Q39 22 39 12Z"/><path fill="#ffbd23" d="M21 28H27V34L34 38H14L21 34Z"/><rect x="12" y="37" width="24" height="6" rx="2.6" fill="#ff9276"/><path fill="#ffdb52" d="M11 6H37Q37 30 24 30Q11 30 11 6Z"/><path stroke="#fffcdb" stroke-linecap="round" stroke-width="3.5" d="M16 11L17 18"/><path fill="#ff8a47" stroke="none" d="m25 10 2 4 5 .8-3.5 3.5.6 5L25 21l-4.1 2.3.6-5-3.5-3.5 5-.8Z"/></g></svg><span></span><b id="gain" hidden></b></button><p id="reward"></p><div id="targetBar" hidden><i><b id="progressFill"></b></i></div>
+  <div class="actions"><button id="blow" class="go" data-t="blow"></button><button class="go" id="next"></button></div>
+  <div class="actions" id="souvenir"><button id="photo" data-t="photo"></button><button id="share" data-t="share"></button></div>
+  <textarea id="copyText" hidden readonly></textarea>
+  <div class="last"><button class="plain" id="toTitle" data-t="backHome"></button><span id="timer"></span><button id="zoom" hidden></button></div>
+</dialog>
+
+<!-- Three.js r170
+The MIT License
+
+Copyright 2010-2024 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
